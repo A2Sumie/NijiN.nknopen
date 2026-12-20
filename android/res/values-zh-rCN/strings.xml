@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="app_name">nknopen</string>
+    <string name="app_subtitle">EXPEED 7 SAPP 救援与备份</string>
+</resources>

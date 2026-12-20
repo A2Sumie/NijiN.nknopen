@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Dark technical background -->
+    <path
+        android:fillColor="#0E1621"
+        android:pathData="M0,0h108v108h-108z" />
+
+    <!-- Subtle outer chip frame -->
+    <path
+        android:fillColor="#162333"
+        android:strokeColor="#2F9BFF"
+        android:strokeWidth="2.5"
+        android:pathData="M24,24h60a6,6 0,0 1,6 6v48a6,6 0,0 1,-6 6h-60a6,6 0,0 1,-6 -6v-48a6,6 0,0 1,6 -6z" />
+
+    <!-- Top and bottom technical pin bars -->
+    <path
+        android:fillColor="#2F9BFF"
+        android:pathData="M34,14h4v8h-4z M46,14h4v8h-4z M58,14h4v8h-4z M70,14h4v8h-4z" />
+    <path
+        android:fillColor="#2F9BFF"
+        android:pathData="M34,86h4v8h-4z M46,86h4v8h-4z M58,86h4v8h-4z M70,86h4v8h-4z" />
+
+    <!-- Camera mount aperture ring -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#E6EDF3"
+        android:strokeWidth="3.5"
+        android:pathData="M54,34a20,20 0,1 0,0.01 0z" />
+
+    <!-- Inner technical amber arc / memory marker -->
+    <path
+        android:fillColor="#D29922"
+        android:pathData="M45,44h6l12,15v-15h5v20h-6l-12,-15v15h-5z" />
+</vector>

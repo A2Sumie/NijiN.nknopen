@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- NijiN 4-layer square mark (from assets/icon/nijin-icon-transparent.svg),
+     centered at (54, 54) inside the 108dp adaptive icon safe zone (66dp circle). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:name="nijin_mark"
+        android:translateX="26.8"
+        android:translateY="26.8"
+        android:scaleX="0.10625"
+        android:scaleY="0.10625">
+        <clip-path
+            android:name="quarter_sector"
+            android:pathData="M0,0 L472,0 L472,472 L0,472 Z" />
+        <path
+            android:name="polygon_4_layer_1"
+            android:fillColor="#00000000"
+            android:strokeColor="#68BE8D"
+            android:strokeWidth="32"
+            android:strokeLineCap="square"
+            android:strokeLineJoin="miter"
+            android:pathData="M56,472 L56,56 L472,56" />
+        <path
+            android:name="polygon_5_layer_2"
+            android:fillColor="#00000000"
+            android:strokeColor="#DE6FA1"
+            android:strokeWidth="32"
+            android:strokeLineCap="square"
+            android:strokeLineJoin="miter"
+            android:pathData="M132,472 L178.48777,178.48777 L472,132" />
+        <path
+            android:name="polygon_6_layer_3"
+            android:fillColor="#00000000"
+            android:strokeColor="#03A9F4"
+            android:strokeWidth="32"
+            android:strokeLineCap="square"
+            android:strokeLineJoin="miter"
+            android:pathData="M214,472 L268.521815,268.521815 L472,214" />
+        <path
+            android:name="quarter_circle"
+            android:fillColor="#00000000"
+            android:strokeColor="#FFF700"
+            android:strokeWidth="32"
+            android:strokeLineCap="square"
+            android:strokeLineJoin="miter"
+            android:pathData="M296,472 A176,176 0 0,1 472,296" />
+        <group android:name="local_accent_palette">
+            <clip-path
+                android:name="accent_band"
+                android:pathData="M477.709153,457.053242 L-316.337352,153.754466 L-327.755659,183.647981 L466.290847,486.946758 Z" />
+            <path
+                android:name="accent_polygon_4_layer_1"
+                android:fillColor="#00000000"
+                android:strokeColor="#E64646"
+                android:strokeWidth="32"
+                android:strokeLineCap="square"
+                android:strokeLineJoin="miter"
+                android:pathData="M56,472 L56,56 L472,56" />
+            <path
+                android:name="accent_polygon_5_layer_2"
+                android:fillColor="#00000000"
+                android:strokeColor="#747A82"
+                android:strokeWidth="32"
+                android:strokeLineCap="square"
+                android:strokeLineJoin="miter"
+                android:pathData="M132,472 L178.48777,178.48777 L472,132" />
+            <path
+                android:name="accent_polygon_6_layer_3"
+                android:fillColor="#00000000"
+                android:strokeColor="#243A5E"
+                android:strokeWidth="32"
+                android:strokeLineCap="square"
+                android:strokeLineJoin="miter"
+                android:pathData="M214,472 L268.521815,268.521815 L472,214" />
+            <path
+                android:name="accent_quarter_circle"
+                android:fillColor="#00000000"
+                android:strokeColor="#F0B6DE"
+                android:strokeWidth="32"
+                android:strokeLineCap="square"
+                android:strokeLineJoin="miter"
+                android:pathData="M296,472 A176,176 0 0,1 472,296" />
+        </group>
+    </group>
+</vector>

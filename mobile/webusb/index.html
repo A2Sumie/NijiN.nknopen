@@ -1,0 +1,324 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111315">
+  <meta name="description" content="nknopen SAPP offline WebUSB NOR/NAND backup and recovery console for Nikon EXPEED 7 bodies.">
+  <title>nknopen SAPP WebUSB</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <h1 class="sr-only">nknopen SAPP WebUSB</h1>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <svg class="brand-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <rect x="2" y="6" width="20" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+          <circle cx="12" cy="13" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M7 6L8.4 3.5h5.2L15 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-name">nknopen</span>
+        <span class="brand-proto">NKNS v1</span>
+      </div>
+
+      <div class="topbar-meta">
+        <span id="qual-badge" class="badge badge-offline" aria-live="polite">OFFLINE</span>
+        <select id="lang-select" class="lang-select" aria-label="Language">
+          <option value="en">English</option>
+          <option value="zh-CN">简体中文</option>
+        </select>
+        <button id="theme-toggle" type="button" class="btn-icon" aria-label="Toggle color theme">
+          <span id="theme-label" data-i18n="mobile.theme.light">Light</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="tabbar" role="tablist" aria-label="Workspace tabs">
+      <button type="button" class="tab is-active" role="tab" id="tab-connect" aria-selected="true" aria-controls="panel-connect" data-tab="connect" data-i18n="mobile.tab.connect">Connect</button>
+      <button type="button" class="tab" role="tab" id="tab-backup" aria-selected="false" aria-controls="panel-backup" data-tab="backup" data-i18n="mobile.tab.backup">Backup</button>
+      <button type="button" class="tab" role="tab" id="tab-flash" aria-selected="false" aria-controls="panel-flash" data-tab="flash" data-i18n="mobile.tab.flash">Flash EG</button>
+      <button type="button" class="tab" role="tab" id="tab-cardpack" aria-selected="false" aria-controls="panel-cardpack" data-tab="cardpack" data-i18n="mobile.tab.cardpack">Offline Pack</button>
+      <button type="button" class="tab" role="tab" id="tab-log" aria-selected="false" aria-controls="panel-log" data-tab="log"><span data-i18n="mobile.tab.log">Log</span> <span id="log-count" class="tab-count">0</span></button>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <!-- Panel 1: Connect -->
+    <section id="panel-connect" class="panel" role="tabpanel" aria-labelledby="tab-connect">
+      <div class="surface">
+        <div class="control-bar">
+          <div class="action-row">
+            <button id="btn-connect-usb" type="button" class="btn btn-primary" data-i18n="mobile.connect.btn_webusb">Connect WebUSB</button>
+            <button id="btn-connect-mock" type="button" class="btn btn-secondary" data-i18n="mobile.connect.btn_mock">Mock Z8</button>
+            <button id="btn-refresh" type="button" class="btn btn-ghost" disabled data-i18n="mobile.connect.btn_refresh">Refresh</button>
+            <button id="btn-disconnect" type="button" class="btn btn-ghost" disabled data-i18n="mobile.connect.btn_disconnect">Disconnect</button>
+          </div>
+          <span id="conn-transport-tag" class="mono-tag">IDLE</span>
+        </div>
+
+        <div id="webusb-env-notice" class="notice notice-warn" hidden></div>
+
+        <div class="focal-strip">
+          <div class="focal-main">
+            <span class="meta-label" data-i18n="mobile.connect.lbl_model_qual">Target / Qual</span>
+            <div class="focal-value" id="stat-model">--</div>
+            <div class="meta-sub mono" id="stat-build">build_tag: --</div>
+          </div>
+          <div class="focal-side">
+            <div class="kv-compact">
+              <span class="meta-label" data-i18n="mobile.connect.lbl_boot_crc">BootFW CRC-32</span>
+              <span class="mono value-strong" id="stat-boot-crc">--</span>
+            </div>
+            <div class="kv-compact">
+              <span class="meta-label" data-i18n="mobile.connect.lbl_tail_crc">Tail CRC-32</span>
+              <span class="mono value-strong" id="stat-tail-crc">--</span>
+            </div>
+          </div>
+        </div>
+
+        <dl class="spec-grid">
+          <div class="spec-cell">
+            <dt data-i18n="mobile.connect.lbl_nor_geom">NOR</dt>
+            <dd class="mono" id="stat-nor-geom">--</dd>
+          </div>
+          <div class="spec-cell">
+            <dt data-i18n="mobile.connect.lbl_eg_window">EG Window</dt>
+            <dd class="mono" id="stat-eg-window">--</dd>
+          </div>
+          <div class="spec-cell">
+            <dt data-i18n="mobile.connect.lbl_nand_geom">NAND</dt>
+            <dd class="mono" id="stat-nand-geom">--</dd>
+          </div>
+          <div class="spec-cell">
+            <dt data-i18n="mobile.connect.lbl_media_state">Media</dt>
+            <dd class="mono" id="stat-media-state">--</dd>
+          </div>
+          <div class="spec-cell">
+            <dt data-i18n="mobile.connect.lbl_counters">Erases / Writes</dt>
+            <dd class="mono" id="stat-counters">--</dd>
+          </div>
+          <div class="spec-cell">
+            <dt data-i18n="mobile.connect.lbl_boot_sha">BootFW SHA-256</dt>
+            <dd class="mono break-all" id="stat-boot-sha">--</dd>
+          </div>
+        </dl>
+
+        <details class="disclosure">
+          <summary data-i18n="mobile.connect.chords_summary">EXPEED 7 Entry Chords</summary>
+          <div class="table-wrap">
+            <table class="data-table tabular-nums">
+              <thead>
+                <tr>
+                  <th data-i18n="mobile.connect.tbl_model">Model</th>
+                  <th data-i18n="mobile.connect.tbl_slot">Slot</th>
+                  <th data-i18n="mobile.connect.tbl_chord">Entry Chord (~2s)</th>
+                  <th class="num" data-i18n="mobile.connect.tbl_unit">Unit</th>
+                  <th data-i18n="mobile.connect.tbl_eg">EG Window</th>
+                </tr>
+              </thead>
+              <tbody id="chord-table-body"></tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Panel 2: Backup -->
+    <section id="panel-backup" class="panel" role="tabpanel" aria-labelledby="tab-backup" hidden>
+      <div class="surface">
+        <div class="action-stack">
+          <button id="btn-backup-all" type="button" class="btn btn-primary" disabled data-i18n="mobile.backup.btn_all">Full Backup</button>
+          <div class="action-row">
+            <button id="btn-backup-nor" type="button" class="btn btn-secondary" disabled data-i18n="mobile.backup.btn_nor">NOR Only</button>
+            <button id="btn-backup-nand-phys" type="button" class="btn btn-secondary" disabled data-i18n="mobile.backup.btn_nand_phys">Phys NAND</button>
+            <button id="btn-backup-nand-log" type="button" class="btn btn-secondary" disabled data-i18n="mobile.backup.btn_nand_log">Logical NAND</button>
+            <button id="btn-backup-abort" type="button" class="btn btn-danger-outline" disabled data-i18n="mobile.backup.btn_abort">Abort</button>
+          </div>
+        </div>
+
+        <div class="progress-block" aria-live="polite">
+          <div class="progress-meta">
+            <span id="backup-phase" class="value-strong" data-i18n="mobile.status.standby">Ready</span>
+            <span id="backup-speed" class="mono">0.00 MB/s</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-label="Backup progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="backup-bar-track">
+            <div class="progress-fill" id="backup-bar-fill"></div>
+          </div>
+          <div class="progress-sub mono">
+            <span id="backup-bytes">0 B / 0 B (0.0%)</span>
+            <span id="backup-elapsed">00:00.0</span>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div id="backup-empty" class="empty-state" data-i18n="mobile.backup.empty">No backup artifacts yet.</div>
+        <div id="backup-results-wrap" class="table-wrap" hidden>
+          <table class="data-table tabular-nums">
+            <thead>
+              <tr>
+                <th data-i18n="mobile.backup.tbl_artifact">Artifact</th>
+                <th class="num" data-i18n="mobile.backup.tbl_size">Size</th>
+                <th data-i18n="mobile.backup.tbl_crc32">CRC-32</th>
+                <th data-i18n="mobile.backup.tbl_sha256">SHA-256</th>
+                <th data-i18n="mobile.backup.tbl_verify">Verify</th>
+              </tr>
+            </thead>
+            <tbody id="backup-results-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel 3: Flash EG -->
+    <section id="panel-flash" class="panel" role="tabpanel" aria-labelledby="tab-flash" hidden>
+      <div class="surface">
+        <div class="field-group">
+          <label for="flash-eg-file" class="field-label" data-i18n="mobile.flash.lbl_pick">Unpacked EG Image</label>
+          <div class="file-row">
+            <input id="flash-eg-file" type="file" class="file-input" accept=".bin,.eg,.raw,*/*">
+            <button id="btn-flash-gen-sample" type="button" class="btn btn-ghost" data-i18n="mobile.flash.btn_gen_sample">Demo EG</button>
+          </div>
+        </div>
+
+        <div id="flash-validation-box" class="validation-strip" aria-live="polite">
+          <div class="val-header">
+            <span id="flash-val-badge" class="badge badge-offline" data-i18n="mobile.flash.val_none">No file</span>
+            <span id="flash-val-msg" class="val-msg muted"></span>
+          </div>
+          <dl class="spec-grid compact-grid">
+            <div class="spec-cell">
+              <dt data-i18n="mobile.flash.lbl_file">File</dt>
+              <dd class="mono" id="flash-val-file">--</dd>
+            </div>
+            <div class="spec-cell">
+              <dt data-i18n="mobile.flash.lbl_word">First Word</dt>
+              <dd class="mono" id="flash-val-word">--</dd>
+            </div>
+            <div class="spec-cell">
+              <dt data-i18n="mobile.flash.lbl_crc16">CRC-16</dt>
+              <dd class="mono" id="flash-val-crc16">--</dd>
+            </div>
+            <div class="spec-cell">
+              <dt data-i18n="mobile.flash.lbl_payload">Payload</dt>
+              <dd class="mono" id="flash-val-payload">--</dd>
+            </div>
+            <div class="spec-cell span-2">
+              <dt data-i18n="mobile.flash.lbl_sha">SHA-256</dt>
+              <dd class="mono break-all" id="flash-val-sha">--</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="danger-gate">
+          <div class="field-group">
+            <label for="flash-confirm-input" class="field-label danger-label" data-i18n="mobile.flash.lbl_confirm">Type YES to flash</label>
+            <input id="flash-confirm-input" type="text" class="text-input mono" placeholder="YES" autocomplete="off" autocapitalize="characters" spellcheck="false">
+          </div>
+          <div class="action-row">
+            <button id="btn-flash-eg" type="button" class="btn btn-danger" disabled data-i18n="mobile.flash.btn_flash">Flash EG</button>
+            <button id="btn-flash-abort" type="button" class="btn btn-ghost" disabled data-i18n="mobile.flash.btn_abort">Abort</button>
+          </div>
+        </div>
+
+        <div class="progress-block" aria-live="polite">
+          <div class="progress-meta">
+            <span id="flash-phase" class="value-strong" data-i18n="mobile.status.standby">Ready</span>
+            <span id="flash-speed" class="mono">--</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-label="Flash progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="flash-bar-track">
+            <div class="progress-fill" id="flash-bar-fill"></div>
+          </div>
+          <div class="progress-sub mono">
+            <span id="flash-bytes">0 B / 0 B (0.0%)</span>
+            <span id="flash-elapsed">00:00.0</span>
+          </div>
+        </div>
+
+        <div id="flash-receipt" class="notice notice-ok" hidden></div>
+      </div>
+    </section>
+
+    <!-- Panel 4: Offline Card Pack -->
+    <section id="panel-cardpack" class="panel" role="tabpanel" aria-labelledby="tab-cardpack" hidden>
+      <div class="surface">
+        <div class="form-grid">
+          <div class="field-group">
+            <label for="card-model" class="field-label" data-i18n="mobile.cardpack.lbl_model">Model</label>
+            <select id="card-model" class="text-input">
+              <option value="Z8">Z8 (CFexpress 1/B)</option>
+              <option value="Z9">Z9 (CFexpress 1)</option>
+              <option value="Z6III">Z6III (CFexpress 1)</option>
+              <option value="Zf">Zf (SD 1)</option>
+              <option value="Z5II">Z5II (SD 2)</option>
+              <option value="Z50II">Z50II (SD)</option>
+              <option value="ZR">ZR (CFexpress)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="card-image-name" class="field-label" data-i18n="mobile.cardpack.lbl_filename">Card Filename</label>
+            <input id="card-image-name" type="text" class="text-input mono" value="EG_STOCK.BIN" maxlength="12" autocomplete="off" spellcheck="false">
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="card-eg-file" class="field-label" data-i18n="mobile.cardpack.lbl_pick">Unpacked EG Image</label>
+          <div class="file-row">
+            <input id="card-eg-file" type="file" class="file-input" accept=".bin,.eg,.raw,*/*">
+            <button id="btn-card-gen-sample" type="button" class="btn btn-ghost" data-i18n="mobile.cardpack.btn_gen_sample">Demo EG</button>
+          </div>
+        </div>
+
+        <div id="card-status" class="notice" hidden></div>
+
+        <div class="field-group">
+          <span class="field-label" data-i18n="mobile.cardpack.lbl_preview">NKNREC.TXT</span>
+          <pre id="card-manifest-preview" class="code-box mono" data-i18n="mobile.cardpack.preview_wait">Select an unpacked EG file...</pre>
+        </div>
+
+        <div class="action-row">
+          <button id="btn-card-dl-manifest" type="button" class="btn btn-primary" disabled data-i18n="mobile.cardpack.btn_dl_manifest">Download NKNREC.TXT</button>
+          <button id="btn-card-dl-image" type="button" class="btn btn-secondary" disabled data-i18n="mobile.cardpack.btn_dl_image">Download EG_STOCK.BIN</button>
+          <button id="btn-card-copy-manifest" type="button" class="btn btn-ghost" disabled data-i18n="mobile.cardpack.btn_copy">Copy</button>
+        </div>
+
+        <details class="disclosure">
+          <summary data-i18n="mobile.cardpack.wave4_summary">Wave-4 Artifact Verifier (ml_stub.txt / .NKX)</summary>
+          <div class="field-group">
+            <label for="wave4-artifact-file" class="field-label" data-i18n="mobile.cardpack.wave4_pick">Inspect ML_STUB.TXT, ML_STUB.BIN, or NKNEXT/*.NKX (read-only)</label>
+            <input id="wave4-artifact-file" type="file" class="file-input" accept=".txt,.bin,.nkx,.NKX,*/*">
+          </div>
+          <div id="wave4-artifact-status" class="notice mono" hidden></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Panel 5: Log -->
+    <section id="panel-log" class="panel" role="tabpanel" aria-labelledby="tab-log" hidden>
+      <div class="surface">
+        <div class="control-bar">
+          <div class="action-row compact-actions">
+            <button id="btn-log-copy" type="button" class="btn btn-secondary" data-i18n="mobile.log.btn_copy">Copy</button>
+            <button id="btn-log-export" type="button" class="btn btn-ghost" data-i18n="mobile.log.btn_export">Export</button>
+            <button id="btn-log-clear" type="button" class="btn btn-ghost" data-i18n="mobile.log.btn_clear">Clear</button>
+          </div>
+        </div>
+        <pre id="log-output" class="log-console mono" aria-live="off"></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footbar">
+    <span data-i18n="mobile.app.footer">nknopen · Apache-2.0 · Not affiliated with Nikon</span>
+    <span id="crypto-mode-note" class="mono">SHA-256: detecting</span>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

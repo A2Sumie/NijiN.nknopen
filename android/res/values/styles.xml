@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <style name="AppTheme" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:colorPrimary">#2F9BFF</item>
+        <item name="android:colorPrimaryDark">#0B1016</item>
+        <item name="android:colorAccent">#2F9BFF</item>
+        <item name="android:windowBackground">#0B1016</item>
+        <item name="android:statusBarColor">#0B1016</item>
+        <item name="android:navigationBarColor">#0B1016</item>
+        <item name="android:textColorPrimary">#E6EDF3</item>
+        <item name="android:textColorSecondary">#8B9BB0</item>
+    </style>
+</resources>

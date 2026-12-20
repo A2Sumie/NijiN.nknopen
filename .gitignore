@@ -1,0 +1,12 @@
+dist/
+build/
+*.bin
+*.BIN
+*.exe
+*.apk
+*.app/
+*.zip
+*.tar.gz
+__pycache__/
+.DS_Store
+*.log

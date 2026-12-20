@@ -1,0 +1,28 @@
+{
+  "RT_GROUP_ICON": {
+    "APP": {
+      "0000": "../assets/icon/nijin-icon-transparent.png"
+    }
+  },
+  "RT_VERSION": {
+    "#1": {
+      "0000": {
+        "fixed": {
+          "file_version": "1.0.0.0",
+          "product_version": "1.0.0.0"
+        },
+        "info": {
+          "0409": {
+            "Comments": "Open reimplementation of a camera service tool. Not affiliated with Nikon.",
+            "FileDescription": "nknopen (NijiN)",
+            "FileVersion": "1.0.0.0",
+            "InternalName": "nknopen",
+            "OriginalFilename": "nknopen.exe",
+            "ProductName": "nknopen",
+            "ProductVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  }
+}

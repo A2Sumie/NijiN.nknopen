@@ -1,0 +1,45 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * z8cardtool.rc — Win32 UAC requireAdministrator + ComCtl32 v6 + PerMonitorV2
+ * DPI manifest and version metadata for z8-card-tool.exe.
+ */
+#include <winver.h>
+
+#ifndef CREATEPROCESS_MANIFEST_RESOURCE_ID
+#define CREATEPROCESS_MANIFEST_RESOURCE_ID 1
+#endif
+#ifndef RT_MANIFEST
+#define RT_MANIFEST 24
+#endif
+
+CREATEPROCESS_MANIFEST_RESOURCE_ID RT_MANIFEST "z8cardtool.manifest"
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION    1,0,0,0
+ PRODUCTVERSION 1,0,0,0
+ FILEFLAGSMASK  VS_FFI_FILEFLAGSMASK
+ FILEFLAGS      0x0L
+ FILEOS         VOS_NT_WINDOWS32
+ FILETYPE       VFT_APP
+ FILESUBTYPE    VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName",      "nknopen Contributors"
+            VALUE "FileDescription",  "Nikon Z8 Memory Card MBR/GPT & 0x80 Boot Flag Utility"
+            VALUE "FileVersion",      "1.0.0.0"
+            VALUE "InternalName",     "z8-card-tool"
+            VALUE "LegalCopyright",   "Apache-2.0 License. Independent project, not affiliated with Nikon."
+            VALUE "OriginalFilename", "z8-card-tool.exe"
+            VALUE "ProductName",      "nknopen"
+            VALUE "ProductVersion",   "1.0.0.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END

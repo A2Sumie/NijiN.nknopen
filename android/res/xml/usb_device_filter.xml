@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <!-- nknopen SAPP USB CDC-ACM VID 0x1209 (4617) / PID 0x4E4B (20043) & legacy 0x0001 -->
+    <usb-device vendor-id="4617" product-id="20043" />
+    <usb-device vendor-id="4617" product-id="1" />
+    <!-- Generic USB CDC Communications Class (0x02) fallback -->
+    <usb-device class="2" />
+</resources>

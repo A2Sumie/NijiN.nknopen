@@ -1,0 +1,61 @@
+//go:build !(full || service_mod)
+
+// SPDX-License-Identifier: Apache-2.0
+// Public Z8 v3.12 discovered service subcode catalog.
+package z8
+
+// CatalogSubcodes returns the discovered Z8 v3.12 0x94FD/0x94FE/0x94FF service subcodes.
+func CatalogSubcodes() []SubcodeEntry {
+	return []SubcodeEntry{
+		{0xF001, 0x94FD, "Maintenance", "p2..p5=0", "Enter maintenance mode (sets 0x0a047d9fc8=1, inhibits standby)"},
+		{0xF002, 0x94FD, "Maintenance", "p2..p5=0", "Exit maintenance mode (clears 0x0a047d9fc8=0)"},
+		{0xF003, 0x94FF, "Version", "p2=1..6,8,9,12", "Read 128B version string (Model/MPU/Linux/Main/Loader/GNSS/VR/LD)"},
+		{0xF004, 0x94FE, "Regulation", "p2=4,p3=0,data=[dest(0x00|0x09),wire,0,0]", "Switch destination region between JP (0x00) and CN (0x09) in RID 0x4C (auto-flushes SNOR, resets RID 0x08 user settings)"},
+		{0xF005, 0x94FE, "Regulation", "p2=code(0x01..0x35),1B", "Lossless wireless regulatory code write to RID 0x4C[1] (SNOR flush)"},
+		{0xF006, 0x94FF, "Config", "p2..p5=0", "Read 2B RID 0x4C record (byte[0]=destination, byte[1]=wireless regulatory code)"},
+		{0xF008, 0x94FF, "Regulation", "p2..p5=0", "Read 1B wireless radio regulatory compliance flag"},
+		{0xF021, 0x94FF, "SNOR RID", "p2=off,p3=len", "Read RID 0x12 Adjust_Info (up to 0x1fffc B)"},
+		{0xF022, 0x94FE, "SNOR RID", "p2=off,p3=len", "Write RID 0x12 Adjust_Info DRAM mirror"},
+		{0xF024, 0x94FD, "SNOR RID", "p2..p5=0", "Flush RID 0x12 Adjust_Info to SNOR"},
+		{0xF025, 0x94FF, "SNOR RID", "p2=off,p3=len", "Read RID 0x3C Factory/SZ Calibration block (up to 0x9fffc B)"},
+		{0xF029, 0x94FF, "SNOR RID", "p2=off,p3=len,p4=0..7", "Read Large Calibration Bank mux (RIDs 0x5C/52/4D/5B/0B/0C/4A/5A)"},
+		{0xF02A, 0x94FE, "SNOR RID", "p2=off,p3=len,p4=0..7", "Write Large Calibration Bank mux DRAM mirror"},
+		{0xF02C, 0x94FD, "SNOR RID", "p2=mask(1..0x7f)", "Flush selected Large Calibration Banks to SNOR"},
+		{0xF02D, 0x94FF, "SNOR RID", "p2=off,p3=len", "Read RID 0x08 Model_Info block"},
+		{0xF02F, 0x94FD, "SNOR RID", "p2=state(0..2)", "Update RID 0x08 state and flush to SNOR"},
+		{0xF031, 0x94FD, "NVRAM Reset", "p2=mask(1..0x3fff)", "Selective 14-bit NVRAM partition reset"},
+		{0xF032, 0x94FF, "Memory", "p2=lo,p3=hi,p4=1..0x400", "Bounded 64-bit virtual address read (filtered by 0x40800918)"},
+		{0xF033, 0x94FE, "Memory", "p2=lo,p3=hi,p4=1..0x400", "Bounded 64-bit virtual address write (filtered by 0x40800918)"},
+		{0xF03A, 0x94FF, "SNOR RID", "p2=off,p3=len", "Read RID 0x0A Process_Info (128 KiB)"},
+		{0xF03B, 0x94FE, "SNOR RID", "p2=off,p3=len", "Write RID 0x0A Process_Info DRAM mirror"},
+		{0xF03C, 0x94FD, "SNOR RID", "p2..p5=0", "Flush RID 0x0A Process_Info to SNOR"},
+		{0xF03D, 0x94FF, "SNOR RID", "p2=off,p3=len", "Read RID 0x09 Maker_Option (128 KiB)"},
+		{0xF03E, 0x94FE, "SNOR RID", "p2=off,p3=len", "Write RID 0x09 Maker_Option DRAM mirror"},
+		{0xF03F, 0x94FD, "SNOR RID", "p2..p5=0", "Flush RID 0x09 Maker_Option to SNOR"},
+		{0xF040, 0x94FF, "EX2070 MPU", "p2=addr,p3=len", "Read EX2070 Cortex-M4F MPU RAM/registers over IPC"},
+		{0xF041, 0x94FE, "EX2070 MPU", "p2=addr,p3=len", "Write EX2070 Cortex-M4F MPU RAM/registers over IPC"},
+		{0xF044, 0x94FF, "EX2070 MPU", "p2=off,p3=len", "Read EX2070 MPU EEPROM"},
+		{0xF045, 0x94FE, "EX2070 MPU", "p2=off,p3=len", "Write EX2070 MPU EEPROM"},
+		{0xF046, 0x94FF, "Counters", "p2=group,p3=len", "Read shutter / life counters (read-only)"},
+		{0xF04A, 0x94FF, "Logs", "p2=0x38,p3..p5=0", "Read 56B internal system event / assert log (RID 0x4A+0x4B)"},
+		{0xF04C, 0x94FF, "Logs", "p2=0,p3=0x3c", "Read 60B service error log (5x12B slots)"},
+		{0xF04E, 0x94FF, "SubBus", "p2=tgt(1,2,4,5,8),p3=reg,p4=len", "Read subsystem service/IPC bus (target 4 reads .bss CaptureService fields; NOT raw 16-bit IMX609 SPI)"},
+		{0xF04F, 0x94FE, "SubBus", "p2=tgt(1,2,4,5,8),p3=reg,p4=len", "Write subsystem service/IPC bus (NOT raw 16-bit IMX609 SPI)"},
+		{0xF050, 0x94FF, "Power", "p2..p5=0", "Read 28B USB PD battery charge history bank 1"},
+		{0xF051, 0x94FF, "Power", "p2..p5=0", "Read 28B USB PD battery charge history bank 2"},
+		{0xF052, 0x94FF, "Power", "p2..p5=0", "Read 80B smart battery UTF-16 telemetry record"},
+		{0xF05C, 0x94FF, "SNOR RID", "p2=off,p3=len", "Read RID 0x4E calibration block (0xee00 B)"},
+		{0xF068, 0x94FF, "Sensor/RAW", "p2=slot(2,3,7,13,14,15),p3=mode(<2)", "Acquire service RAW buffer (mask 0xE08C) and read 24B descriptor header"},
+		{0xF069, 0x94FF, "Sensor/RAW", "p2=off,p3=len", "Stream-read acquired service RAW buffer"},
+		{0xF06B, 0x94FF, "Sensor/RAW", "p2=(y<<16)|x,p3=(h<<16)|w", "Read LiveView/sensor crop ROI pixel window"},
+		{0xF073, 0x94FF, "MDT", "p2=off,p3=len", "Read MDT defect-pixel work buffer"},
+		{0xF075, 0x94FD, "MDT", "p2=param", "Execute MDT defect-pixel scan"},
+		{0xF094, 0x94FD, "Mode", "p2=mode(<2),p3=sub(<2)", "Switch Playback / Standby service mode"},
+		{0xF1A1, 0x94FD, "IBIS/VR", "p2..p5=0", "IBIS / VR calibration & gyro test family (0xF1A1..0xF1B3)"},
+		{0xF1F2, 0x94FF, "Display", "p2,p4", "EVF / Rear LCD panel register & gamma readout (0xF1F1..0xF1F9)"},
+		{0xF271, 0x94FF, "Thermal", "p2=0(raw)|1(cal)", "Read 40B 4-channel internal temperature sensors"},
+		{0xF27C, 0x94FD, "USB PHY", "p2=0|1", "Switch USB PHY speed mode (after 5s delay)"},
+		{0xC001, 0x94FD, "Card Dump", "p2..p5=0", "Dump A:\\ELOG.BIN error log to memory card"},
+		{0xC002, 0x94FD, "Card Dump", "p2..p5=0", "Dump A:\\RDATA.BIN runtime dump to memory card"},
+	}
+}

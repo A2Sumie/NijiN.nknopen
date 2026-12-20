@@ -1,0 +1,47 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * nknopen_gui.rc — Win32 application manifest (ComCtl32 v6 + PerMonitorV2 DPI)
+ * and version metadata for dist/nknopen-gui.exe.
+ *
+ * Independent open-source project; not affiliated with Nikon.
+ */
+#include <winver.h>
+
+#ifndef CREATEPROCESS_MANIFEST_RESOURCE_ID
+#define CREATEPROCESS_MANIFEST_RESOURCE_ID 1
+#endif
+#ifndef RT_MANIFEST
+#define RT_MANIFEST 24
+#endif
+
+CREATEPROCESS_MANIFEST_RESOURCE_ID RT_MANIFEST "nknopen_gui.manifest"
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION    1,0,0,0
+ PRODUCTVERSION 1,0,0,0
+ FILEFLAGSMASK  VS_FFI_FILEFLAGSMASK
+ FILEFLAGS      0x0L
+ FILEOS         VOS_NT_WINDOWS32
+ FILETYPE       VFT_APP
+ FILESUBTYPE    VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName",      "nknopen Contributors"
+            VALUE "FileDescription",  "nknopen Camera Service & EXPEED 7 SAPP Desktop GUI"
+            VALUE "FileVersion",      "1.0.0.0"
+            VALUE "InternalName",     "nknopen-gui"
+            VALUE "LegalCopyright",   "Apache-2.0 License. Independent project, not affiliated with Nikon."
+            VALUE "OriginalFilename", "nknopen-gui.exe"
+            VALUE "ProductName",      "nknopen"
+            VALUE "ProductVersion",   "1.0.0.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END
